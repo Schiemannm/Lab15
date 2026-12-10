@@ -1,0 +1,11 @@
+# Build output
+showctl
+*.o
+
+# Log the program writes while running
+show.log
+
+# Editor / OS clutter
+.vscode/
+*.swp
+*~

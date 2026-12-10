@@ -1,0 +1,36 @@
+# ==============================================================
+# holiday_show.txt - "Holiday Lights" demo show for showctl
+# Rig: 20 RGB pixels on universe 0 (channels 1-60)
+
+# Preshow: soft warm glow, like candles 
+1   3.0   Candles      p1-20=90,35,5
+
+# Candy cane: alternating red and white pixels 
+2   2.0   CandyCane    p1=255,0,0 p2=255,255,255 p3=255,0,0 p4=255,255,255 p5=255,0,0 p6=255,255,255 p7=255,0,0 p8=255,255,255 p9=255,0,0 p10=255,255,255 p11=255,0,0 p12=255,255,255 p13=255,0,0 p14=255,255,255 p15=255,0,0 p16=255,255,255 p17=255,0,0 p18=255,255,255 p19=255,0,0 p20=255,255,255
+
+# Classic red and green, in blocks 
+3   2.0   RedGreen     p1-5=255,0,0  p6-10=0,200,0  p11-15=255,0,0  p16-20=0,200,0
+
+# Swap the colors: every red block fades to green and back 
+4   3.0   GreenRed     p1-5=0,200,0  p6-10=255,0,0  p11-15=0,200,0  p16-20=255,0,0
+
+# Snowfall: cool blue with white "flakes" 
+5   4.0   Snowfall     p1-20=0,30,90  p2=200,200,255  p6=200,200,255  p9=255,255,255  p13=200,200,255  p17=255,255,255  p20=200,200,255
+
+# Chase: a gold block steps down the strip 
+6   0.0   Chase1       p1-20=0,0,40  p1-5=255,170,0
+7   0.0   Chase2       p1-20=0,0,40  p6-10=255,170,0
+8   0.0   Chase3       p1-20=0,0,40  p11-15=255,170,0
+9   0.0   Chase4       p1-20=0,0,40  p16-20=255,170,0
+
+# Tree: green with colored "ornaments" and a gold star at the top 
+10  3.0   Tree         p1-19=0,120,0  p3=255,0,0  p6=0,0,255  p9=255,150,0  p12=170,0,255  p15=255,0,0  p20=255,200,40
+
+# Fireplace: deep orange-red flicker look 
+11  4.0   Fireplace    p1-20=180,40,0  p4-6=255,90,0  p11-13=255,110,10  p17-18=255,70,0
+
+# Big finish: everything bright gold 
+12  1.5   Finale       p1-20=255,180,40
+
+# Fade to black 
+13  5.0   GoodNight

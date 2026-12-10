@@ -1,10 +1,19 @@
-/**********************************************
-* Filename:    artnet.c
-* Description: Lab 15 - Art-Net (DMX over UDP) output.
-*              See artnet.h. Packet layout follows the Art-Net 4 spec
-*              for an ArtDmx packet.
-* Author:      Matthew Schiemann
-***********************************************/
+/**
+ * @file artnet.c
+ * @brief Art-Net UDP output for DMX512 universes.
+ * @details This module opens a UDP socket and builds and sends ArtDmx packets (one packet = one 512-channel universe). 
+ *          Art-Net carries DMX512 universes inside UDP packets on
+ * @attention This code is based on the Art-Net 4 specification, which can be found at https://art-net.org.uk/Art-Net-Protocol-Reference.pdf.
+ * @authors Matthew Schiemann, Luke Berry
+ * @copyright 2025, Matthew Schiemann and Luke Berry
+ * @license MIT License
+ */
+/***********************************************/
+/*
+ * Artnet socket communication code I wrote last year for a different project, and it works fine for this one too.
+ * The Art-Net protocol is documented here: https://art-net.org.uk/Art-Net-Protocol-Reference.pdf
+ * The ArtDmx packet layout is described in the header file artnet
+ */
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
@@ -14,10 +23,13 @@
 
 #define ARTDMX_HEADER 18     // bytes before the DMX data
 
-/*
-Create a UDP socket and fill in the node's address.
-Returns 0 on success, -1 on failure.
-*/
+/**
+ * @brief Create a UDP socket and fill in the node's address.
+ * @param an Pointer to the Art-Net context.
+ * @param ip The IP address of the Art-Net node.
+ * @param universe The DMX universe to send to.
+ * @return 0 on success, -1 on failure.
+ */
 int artnet_open(artnet_t *an, const char *ip, int universe)
 {
     memset(an, 0, sizeof(*an));
@@ -46,10 +58,12 @@ int artnet_open(artnet_t *an, const char *ip, int universe)
     return 0;
 }
 
-/*
-Build one ArtDmx packet holding all 512 levels and send it to the node.
-Returns 0 on success, -1 on failure.
-*/
+/**
+ * @brief Build one ArtDmx packet holding all 512 levels and send it to the node.
+ * @param an Pointer to the Art-Net context.
+ * @param levels The DMX channel levels to send.
+ * @return 0 on success, -1 on failure.
+ */
 int artnet_send(artnet_t *an, const uint8_t levels[DMX_CHANNELS])
 {
     uint8_t pkt[ARTDMX_HEADER + DMX_CHANNELS];
@@ -79,7 +93,10 @@ int artnet_send(artnet_t *an, const uint8_t levels[DMX_CHANNELS])
     return 0;
 }
 
-/* Close the socket. */
+/**
+ * @brief Close the UDP socket.
+ * @param an Pointer to the Art-Net context.
+ */
 void artnet_close(artnet_t *an)
 {
     if (an->sock >= 0)

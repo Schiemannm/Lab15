@@ -1,10 +1,12 @@
-/**********************************************
-* Filename:    artnet.h
-* Description: Lab 15 - send DMX data over the network using Art-Net.Art-Net carries DMX512 universes inside UDP packets on
-*              port 6454. This module opens the UDP socket and builds and
-*              sends ArtDmx packets (one packet = one 512-channel universe).
-* Author:      Matthew Schiemann
-***********************************************/
+/**
+ * @file artnet.h
+ * @brief Art-Net UDP output for DMX512 universes.
+ * @details This module defines the Art-Net context and functions for opening a UDP socket, sending ArtDmx packets, and closing the socket. 
+ * @attention The ArtDmx packet layout follows the Art-Net specification.
+ * @authors Matthew Schiemann, Luke Berry
+ * @copyright 2025, Matthew Schiemann and Luke Berry
+ * @license MIT License
+ */
 #ifndef ARTNET_H
 #define ARTNET_H
 
@@ -14,7 +16,10 @@
 #define ARTNET_PORT   6454   // standard Art-Net UDP port
 #define DMX_CHANNELS  512    // channels in one DMX universe
 
-// Everything needed to talk to one Art-Net node
+/**
+ * @brief Art-Net context structure.
+ * @details This structure holds the UDP socket, destination address, universe number, and sequence counter
+ */
 typedef struct {
     int sock;                    // UDP socket
     struct sockaddr_in dest;     // node's IP address and port
@@ -22,8 +27,25 @@ typedef struct {
     uint8_t sequence;            // packet counter, 1-255
 } artnet_t;
 
+/**
+ * @brief Open a UDP socket and fill in the node's address.
+ * @param an Pointer to the Art-Net context.
+ * @param ip The IP address of the Art-Net node.
+ * @param universe The DMX universe to send to.
+ * @return 0 on success, -1 on failure.
+ */
 int  artnet_open(artnet_t *an, const char *ip, int universe);
+/**
+ * @brief Build one ArtDmx packet holding all 512 levels and send it to the node.
+ * @param an Pointer to the Art-Net context.
+ * @param levels The DMX channel levels to send.
+ * @return 0 on success, -1 on failure.
+ */
 int  artnet_send(artnet_t *an, const uint8_t levels[DMX_CHANNELS]);
+/**
+ * @brief Close the UDP socket.
+ * @param an Pointer to the Art-Net context.
+ */
 void artnet_close(artnet_t *an);
 
 #endif

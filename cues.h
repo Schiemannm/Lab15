@@ -1,11 +1,13 @@
-/**********************************************
-* Filename:    cues.h
-* Description: Lab 15 - cue list for the DMX show controller.
-*              A show file is read into a dynamically sized array of cues.
-*              Each cue is a complete "look": a level for all 512 channels
-*              plus a fade time and a name.
-* Author:      Matthew Schiemann
-***********************************************/
+/**
+ * @file cues.h
+ * @brief Lab 15 - cue list for the DMX show controller.
+ * @details A show file is read into a dynamically sized array of cues.
+ *          Each cue is a complete "look": a level for all 512 channels
+ *          plus a fade time and a name.
+ * @author Matthew Schiemann
+ * @copyright 2026, Matthew Schiemann
+ */
+
 #ifndef CUES_H
 #define CUES_H
 

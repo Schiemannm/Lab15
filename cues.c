@@ -1,15 +1,11 @@
-/**********************************************
-* Filename:    cues.c
-* Description: Lab 15 - read a show file into a cue list.
-*              Show file format one per line: # Comment
-*              <cue#> <fade seconds> <name> <settings...>
-*              Settings:
-*                ch=level       one channel (1-512), level 0-255
-*                pA-B=R,G,B     pixels A..B, 3 channels (R,G,B) each
-*                pA=R,G,B       a single pixel
-*              Channels not set in a cue are 0.
-* Author:      Matthew Schiemann
-***********************************************/
+/**
+ * @file cues.c
+ * @brief Lab 15 - read a show file into a cue list.
+ * @details Show file format one per line: # Comment
+ *         <cue#> <fade seconds> <name> <settings...>
+ * @author Matthew Schiemann
+ * @copyright 2026, Matthew Schiemann
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -21,10 +17,12 @@
 static int parse_setting(const char *tok, cue_t *cue);
 static int add_cue(cuelist_t *list, const cue_t *cue);
 
-/*
-Read every cue in `filename` into `list`.
-Returns the number of cues loaded, or -1 on error (list is left empty).
-*/
+/**
+ * @brief Read every cue in `filename` into `list`.
+ * @param filename The name of the show file to read.
+ * @param list The cue list to populate.
+ * @return The number of cues loaded, or -1 on error (list is left empty).
+ */
 int cues_load(const char *filename, cuelist_t *list)
 {
     list->cues = NULL;
@@ -92,13 +90,16 @@ int cues_load(const char *filename, cuelist_t *list)
     return list->count;
 }
 
-/*
-Apply one setting like "5=200" or "p1-10=255,0,0" to a cue.
-Returns 0 if it was valid, -1 if not.
-Googled about input parsing again in C to see if
-there's a better way than sscanf, and found this page:
-https://stackoverflow.com/questions/9210528/how-to-parse-a-string-in-c
-*/
+/**
+ * @brief Apply one setting like "5=200" or "p1-10=255,0,0" to a cue.
+ * @param tok The setting string to parse.
+ * @param cue The cue to apply the setting to.
+ * @return 0 if it was valid, -1 if not.
+ * @details Googled about input parsing again in C to see if
+ * there's a better way than sscanf, and found this page:
+ * https://stackoverflow.com/questions/9210528/how-to-parse-a-string-in-c
+ */
+
 static int parse_setting(const char *tok, cue_t *cue)
 {
     int a, b, r, g, bl, level, n = 0;
@@ -141,10 +142,12 @@ static int parse_setting(const char *tok, cue_t *cue)
     return 0;
 }
 
-/*
-Append a cue, growing the array with realloc when it is full.
-Returns 0 on success, -1 if out of memory.
-*/
+/**
+ * @brief Append a cue, growing the array with realloc when it is full.
+ * @param list The cue list to append to.
+ * @param cue The cue to append.
+ * @return 0 on success, -1 if out of memory.
+ */
 static int add_cue(cuelist_t *list, const cue_t *cue)
 {
     if (list->count == list->capacity) {
@@ -161,7 +164,10 @@ static int add_cue(cuelist_t *list, const cue_t *cue)
     return 0;
 }
 
-/* Free the cue array and reset the list. */
+/**
+ * @brief Free the cue array and reset the list.
+ * @param list The cue list to free.
+ */
 void cues_free(cuelist_t *list)
 {
     free(list->cues);

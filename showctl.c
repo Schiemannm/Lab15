@@ -1,14 +1,13 @@
-/**********************************************
-* Filename:    showctl.c
-* Description: Lab 15 - DMX lighting cue controller.
-*              Loads a show file of cues and plays them back on an Art-Net
-*              node. The operator types commands (GO, BACK, BLACKOUT, QUIT);
-*              output thread crossfades between cues and sends the DMX
-*              universe about 40 times per second.
-* Author:      Matthew Schiemann
-* Build:       make
-* Usage:       ./showctl -f show.txt -i 192.168.1.40 [-u universe] [-r fps]
-***********************************************/
+/**
+ * @file showctl.c
+ * @brief Lab 15 - DMX lighting cue controller.
+ * @details Loads a show file of cues and plays them back on an Art-Net
+ *          node. The operator types commands (GO, BACK, BLACKOUT, QUIT);
+ *          output thread crossfades between cues and sends the DMX
+ *          universe about 40 times per second.
+ * @author Matthew Schiemann
+ * @copyright 2026, Matthew Schiemann
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -201,10 +200,12 @@ int main(int argc, char *argv[])
 
 
 
-/* START FADE ================================
-Begin a fade from whatever is on stage now to `target` over `fade` seconds.
-Called by the main thread; the output thread does the actual fading.
-*/
+/**
+ * @brief Begin a fade from whatever is on stage now to `target` over `fade` seconds.
+ * @param st The show state.
+ * @param target The target levels.
+ * @param fade The fade time in seconds.
+ */
 static void start_fade(show_state_t *st, const uint8_t target[DMX_CHANNELS], double fade)
 {
     pthread_mutex_lock(&st->lock);
@@ -216,10 +217,12 @@ static void start_fade(show_state_t *st, const uint8_t target[DMX_CHANNELS], dou
 }
 
 
-/*
-Output thread: about `fps` times per second, work out how far along the
-fade is, compute every channel's level, and send one Art-Net frame.
-*/
+/**
+ * @brief Output thread: about `fps` times per second, work out how far along the
+ *        fade is, compute every channel's level, and send one Art-Net frame.
+ * @param arg The arguments for the output thread.
+ * @return NULL.
+ */
 static void *output_thread(void *arg)
 {
     output_args_t *a = (output_args_t *)arg;
@@ -267,7 +270,11 @@ static void *output_thread(void *arg)
 }
 
 
-/* Seconds (with fraction) since `start`, using the monotonic clock. */
+/**
+ * @brief Seconds (with fraction) since `start`, using the monotonic clock.
+ * @param start The starting time.
+ * @return The number of seconds since `start`.
+ */
 static double seconds_since(const struct timespec *start)
 {
     struct timespec now;
